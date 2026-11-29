@@ -42,7 +42,7 @@ def main(cfg):
     #CAMBIO HECHO POR ALBERTO
     method = cfg.retriever.method
     if method == 'bm25':
-        retriever = BM25(documents=corpus.all_documents)
+         retriever = BM25(documents=corpus.all_documents,k1=cfg.retriever.k1,b=cfg.retriever.b,)
     elif method == 'tf-idf':
         retriever = TFIDF(documents=corpus.all_documents)
     else:
