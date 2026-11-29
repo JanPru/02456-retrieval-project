@@ -22,7 +22,7 @@ def main(cfg):
         raise RuntimeError('No GPU available. Stopped. ')
 
     #Save losses for the different  poolings
-    pools = ['cls', 'mean', 'max']
+    pools=['cls', 'mean', 'max']
     for pooling in pools:
         torch.manual_seed(33)
         print(f'Pooling: {pooling} ', flush=True)

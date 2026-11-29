@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader
 #This function is created to separate them into more frequent but only pairs of data
 def build_pairs(dataset):
     queries, list_pasages = list(dataset['question']), list(dataset['text'])
-    pairs = []
+    pairs=[]
     for queries, list_pasages in zip(queries, list_pasages):
         for pasage in list_pasages:
             pairs.append((queries, pasage))
@@ -17,18 +17,18 @@ def build_pairs(dataset):
 #We build the trainer
 class Trainer:
     def __init__(self, dpr, lr, batch_size, epochs, temperature):
-        self.dpr = dpr
-        self.query_encoder = dpr.query_encoder
+        self.dpr=dpr
+        self.query_encoder =dpr.query_encoder
         self.document_encoder = dpr.document_encoder
-        self.device = dpr.device
+        self.device=dpr.device
         parameters = list(self.query_encoder.parameters()) + list(self.document_encoder.parameters())
-        self.batch_size = batch_size
-        self.epochs = epochs
+        self.batch_size =batch_size
+        self.epochs =epochs
         self.losses = []    
         self.val_losses = []  
 
-        self.criterion = DPRLoss(temperature)
-        self.optimizer = torch.optim.AdamW(parameters, lr=lr)
+        self.criterion=DPRLoss(temperature)
+        self.optimizer=torch.optim.AdamW(parameters, lr=lr)
 
     def train(self, dataset, val_dataset):
         loader = DataLoader(dataset, self.batch_size, shuffle = True)
@@ -40,12 +40,12 @@ class Trainer:
         for epoch in range(self.epochs):
             epoch_losses = []
             for step, batch in enumerate(loader):
-                queries = list(batch[0])
-                passages = list(batch[1])
+                queries=list(batch[0])
+                passages=list(batch[1])
 
                 self.optimizer.zero_grad()
-                q_vec = self.dpr.encode(self.query_encoder, queries)
-                d_vec = self.dpr.encode(self.document_encoder, passages)
+                q_vec =self.dpr.encode(self.query_encoder, queries)
+                d_vec =self.dpr.encode(self.document_encoder, passages)
                 loss = self.criterion(q_vec, d_vec)
                 loss.backward()
                 self.optimizer.step()
@@ -63,9 +63,9 @@ class Trainer:
                 for batch in val_loader:
                     queries = list(batch[0])
                     passages = list(batch[1])
-                    q_vec = self.dpr.encode(self.query_encoder, queries)
-                    d_vec = self.dpr.encode(self.document_encoder, passages)
-                    total += self.criterion(q_vec, d_vec).item()
+                    q_vec =self.dpr.encode(self.query_encoder, queries)
+                    d_vec =self.dpr.encode(self.document_encoder, passages)
+                    total +=self.criterion(q_vec, d_vec).item()
 
             self.query_encoder.train()
             self.document_encoder.train()
