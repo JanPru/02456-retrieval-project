@@ -1,0 +1,65 @@
+{
+  "dataset": "fiqa",
+  "split": "val",
+  "method": "dpr_bert_mean",
+  "metrics": {
+    "P@1": 0.236,
+    "P@5": 0.11360000000000031,
+    "P@10": 0.07740000000000027,
+    "P@20": 0.05170000000000024,
+    "P@50": 0.026839999999999805,
+    "P@100": 0.01579999999999989,
+    "R@1": 0.12152931512931517,
+    "R@5": 0.2700926351426351,
+    "R@10": 0.3493329892329894,
+    "R@20": 0.44341004551004554,
+    "R@50": 0.556514085914086,
+    "R@100": 0.651356893106893,
+    "Hit@1": 0.236,
+    "Hit@5": 0.436,
+    "Hit@10": 0.526,
+    "Hit@20": 0.624,
+    "Hit@50": 0.718,
+    "Hit@100": 0.798,
+    "MRR@1": 0.236,
+    "MRR@5": 0.31419999999999987,
+    "MRR@10": 0.32628333333333315,
+    "MRR@20": 0.33349223422776036,
+    "MRR@50": 0.3367568558677085,
+    "MRR@100": 0.33790319871709873,
+    "nDCG@1": 0.236,
+    "nDCG@5": 0.24490746698159274,
+    "nDCG@10": 0.2727468431793823,
+    "nDCG@20": 0.3030278120927191,
+    "nDCG@50": 0.3324394722806217,
+    "nDCG@100": 0.35196869502120104,
+    "num_queries": 500
+  },
+  "n_docs": 17110,
+  "index_time": 56.547131061553955,
+  "search_time": 0.31763458251953125,
+  "seed": 33,
+  "commit": "960b509",
+  "config": {
+    "device": "cpu",
+    "base_path": ".",
+    "top_k": 10,
+    "dataset": {
+      "name": "fiqa"
+    },
+    "retriever": {
+      "method": "dpr"
+    },
+    "model": {
+      "pooling_type": "mean",
+      "emb_dim": 128,
+      "hidden_dim": 32,
+      "n_heads": 4,
+      "n_layers": 6,
+      "feed_forward_dim": 768,
+      "encoder_type": "bert",
+      "query_encoder_weights_path": "outputs/dpr_weights/bert_mean/query_encoder.pt",
+      "document_encoder_weights_path": "outputs/dpr_weights/bert_mean/document_encoder.pt"
+    }
+  }
+}
