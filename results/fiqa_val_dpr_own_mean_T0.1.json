@@ -1,0 +1,65 @@
+{
+  "dataset": "fiqa",
+  "split": "val",
+  "method": "dpr_own_mean_T0.1",
+  "metrics": {
+    "P@1": 0.012,
+    "P@5": 0.009600000000000003,
+    "P@10": 0.008800000000000002,
+    "P@20": 0.007999999999999995,
+    "P@50": 0.0062800000000000035,
+    "P@100": 0.005099999999999989,
+    "R@1": 0.002348484848484848,
+    "R@5": 0.015915151515151514,
+    "R@10": 0.034681818181818196,
+    "R@20": 0.07124848484848484,
+    "R@50": 0.1305525252525253,
+    "R@100": 0.20278037518037512,
+    "Hit@1": 0.012,
+    "Hit@5": 0.036,
+    "Hit@10": 0.074,
+    "Hit@20": 0.126,
+    "Hit@50": 0.224,
+    "Hit@100": 0.334,
+    "MRR@1": 0.012,
+    "MRR@5": 0.020633333333333337,
+    "MRR@10": 0.025552380952380948,
+    "MRR@20": 0.028937087903496563,
+    "MRR@50": 0.03227399230197986,
+    "MRR@100": 0.03387038607596774,
+    "nDCG@1": 0.012,
+    "nDCG@5": 0.014570117769221232,
+    "nDCG@10": 0.020641065514713914,
+    "nDCG@20": 0.031036383542000955,
+    "nDCG@50": 0.04636649229412143,
+    "nDCG@100": 0.06158030088861222,
+    "num_queries": 500
+  },
+  "n_docs": 17110,
+  "index_time": 6.755648851394653,
+  "search_time": 0.11410689353942871,
+  "seed": 33,
+  "commit": "960b509",
+  "config": {
+    "device": "cpu",
+    "base_path": ".",
+    "top_k": 10,
+    "dataset": {
+      "name": "fiqa"
+    },
+    "retriever": {
+      "method": "dpr"
+    },
+    "model": {
+      "pooling_type": "mean",
+      "emb_dim": 128,
+      "hidden_dim": 32,
+      "n_heads": 4,
+      "n_layers": 6,
+      "feed_forward_dim": 768,
+      "query_encoder_weights_path": "outputs/dpr_weights/temperature/mean_T0.1/query_encoder.pt",
+      "document_encoder_weights_path": "outputs/dpr_weights/temperature/mean_T0.1/document_encoder.pt"
+    },
+    "run_name": "dpr_own_mean_T0.1"
+  }
+}
