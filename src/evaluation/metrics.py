@@ -17,7 +17,7 @@ def Evaluate(relevancies: list[list[bool]], queries: list[Query]):
     return scores
 
 
-# --- New evaluation metrics (P@k, R@k, Hit@k, MRR@k, nDCG@k) ---
+# fet per nosaltres
 
 def precision(rel: list[bool], k: int) -> float:
     p = sum(rel[:k]) / k
