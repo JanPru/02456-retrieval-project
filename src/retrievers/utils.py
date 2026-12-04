@@ -24,7 +24,7 @@ def retrieveQueryAndGetRelevancies(model: Retriever, queries: list[Query], k: in
     return relevancies
 
 
-# --- Batched top-k retrieval (returns retrieved ids and relevancies) ---
+# fet per nosaltres
 
 def retrieveTopK(model: Retriever, q: list[Query], k: int):
 
