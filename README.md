@@ -1,9 +1,8 @@
 # 02456 Retrieval Project
 
-Starter code for information retrieval project work in the 02456 Deep Learning course (Fall 2026).
+This is the code for project Dense Passage Retrieval with Transformer Encoders of Deep Learning (02456)
 
 ## Setup
-
 Requires Python 3.10+.
 
 ```bash
